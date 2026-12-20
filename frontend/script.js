@@ -70,13 +70,15 @@ async function loadProfile() {
         const response = await fetch('/api/profile/name');
 
         if (!response.ok) {
-            throw new Error('Failed to load profile');
+            throw new Error(`HTTP error: ${response.status}`);
         }
 
         const data = await response.json();
 
+        // Get name from database
         who = data.name || '';
 
+        // Refresh frontend
         render();
 
     } catch (error) {
@@ -84,7 +86,10 @@ async function loadProfile() {
     }
 }
 
+// Initial rendering
 render();
+
+// Fetch database profile
 loadProfile();
 
 })();

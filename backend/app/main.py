@@ -10,7 +10,7 @@ app = FastAPI(title="CareerPilot API")
 
 # Project directories
 BASE_DIR = Path(__file__).resolve().parents[2]
-FRONTEND_DIR = BASE_DIR / "frontend"
+FRONTEND_DIR = BASE_DIR / "docs"
 
 if not FRONTEND_DIR.exists():
     raise RuntimeError(f"Frontend directory not found: {FRONTEND_DIR}")
@@ -29,3 +29,4 @@ app.mount(
 @app.get("/")
 async def home():
     return FileResponse(FRONTEND_DIR / "index.html")
+

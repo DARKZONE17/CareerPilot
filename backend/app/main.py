@@ -21,7 +21,7 @@ app.include_router(router)
 # Serve CSS and JS
 app.mount(
     "/static",
-    StaticFiles(directory=str(FRONTEND_DIR)),
+    StaticFiles(directory=str(FRONTEND_DIR / "static")),
     name="static"
 )
 
@@ -30,3 +30,15 @@ app.mount(
 async def home():
     return FileResponse(FRONTEND_DIR / "index.html")
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://darkzone17.github.io",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)

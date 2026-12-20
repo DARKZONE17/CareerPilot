@@ -64,19 +64,25 @@ document.addEventListener('keydown',function(e){
     }
 });
 
-// Load profile from FastAPI
+
+const API_BASE_URL = window.CAREERPILOT_API_URL || '';
+
 async function loadProfile() {
     try {
-        const response = await fetch('/api/profile/name');
+        const response = await fetch(
+            `${API_BASE_URL}/api/profile/name`
+        );
 
         if (!response.ok) {
-            throw new Error('Failed to load profile');
+            throw new Error(
+                `Profile API error: ${response.status}`
+            );
         }
 
         const data = await response.json();
 
         who = data.name || '';
-
+        save();
         render();
 
     } catch (error) {
@@ -84,7 +90,9 @@ async function loadProfile() {
     }
 }
 
+// Initial rendering
 render();
 loadProfile();
+
 
 })();
